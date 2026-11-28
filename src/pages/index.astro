@@ -1,0 +1,416 @@
+---
+import '../styles/global.css';
+
+const phoneDisplay = '+420 737 88 77 44';
+const phoneHref = 'tel:+420737887744';
+const email = 'vaclav@elektroskala.cz';
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'Electrician',
+	name: 'Elektro Skála',
+	founder: 'Václav Skála',
+	telephone: '+420737887744',
+	email: email,
+	areaServed: ['Beroun', 'Hořovice', 'Praha-západ', 'Praha', 'Střední Čechy'],
+	url: 'https://www.elektroskala.cz',
+	image: '/assets/logo-inverzni.png',
+	priceRange: 'Kč',
+};
+---
+
+<html lang="cs">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Elektrikář Berounsko, Praha-západ a Praha | Elektro Skála – Václav Skála</title>
+		<meta
+			name="description"
+			content="Spolehlivý elektrikář pro Berounsko, Prahu a Střední Čechy. Elektroinstalace, chytrá domácnost, kamery a Wi-Fi i servisní paušály pro firmy a SVJ. Volejte +420 737 88 77 44."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="site-header__inner">
+				<a href="#top" class="site-header__logo">
+					<img src="/assets/logo-inverzni.png" alt="Elektro Skála" width="1348" height="517" />
+				</a>
+				<nav class="site-header__nav" aria-label="Hlavní navigace">
+					<a href="#sluzby">Služby</a>
+					<a href="#pausaly">Paušály pro firmy a SVJ</a>
+					<a href="#proc-ja">Proč Elektro Skála</a>
+					<a href="#kontakt">Kontakt</a>
+				</nav>
+				<a href={phoneHref} class="site-header__phone">{phoneDisplay}</a>
+			</div>
+		</header>
+
+		<main>
+			<section id="top" class="hero">
+				<div class="container grid-hero">
+					<div>
+						<h1>
+							Elektroinstalace, chytrá domácnost a technická správa.
+							<span class="accent">Dopřejte si jiný přístup.</span>
+						</h1>
+						<p class="hero__lead">
+							Spolehlivý elektrikář s přesahem do IT, sítí a zabezpečení pro Berounsko, Prahu a
+							Střední Čechy. Od výměny jediné zásuvky přes kamery a Wi-Fi až po pravidelnou správu
+							firem a SVJ.
+						</p>
+					</div>
+					<div class="hero__media">
+						<img
+							class="hero__photo"
+							src="/assets/heropicture.png"
+							alt="Moderní rozvaděč s chytrými relé a čistě vedenou kabeláží"
+							width="1189"
+							height="1323"
+							fetchpriority="high"
+						/>
+					</div>
+				</div>
+			</section>
+
+			<section id="sluzby" class="section">
+				<div class="container">
+					<h2 class="section-title">Služby</h2>
+					<div class="grid-services">
+						<article class="service-card">
+							<h3>Menší elektropráce</h3>
+							<p>
+								Potřebujete něco rychle zapojit, opravit nebo vyměnit a ostatní řemeslníci na „malé
+								zakázky“ nemají čas?
+							</p>
+							<ul>
+								<li>Zapojení indukčních a varných desek, trub a spotřebičů (včetně potvrzení záručního listu).</li>
+								<li>Montáž a výměna lustrů, LED svítidel, zásuvek a vypínačů.</li>
+								<li>Opravy nefunkčních okruhů, vyhazujících jističů a proudových chráničů.</li>
+								<li>Drobné úpravy v bytech a rodinných domech bez zbytečného nepořádku.</li>
+							</ul>
+						</article>
+
+						<article class="service-card">
+							<h3>Chytrá domácnost, sítě a kamery</h3>
+							<p>
+								Propojuji klasickou silnoproudou elektriku se světem IT. Nemusíte volat dva různé
+								techniky.
+							</p>
+							<ul>
+								<li><strong>Chytrá domácnost bez sekání zdí:</strong> chytrá relé (např. Shelly) pro ovládání světel, bojleru, topení nebo žaluzií z mobilu.</li>
+								<li><strong>Kamerové systémy:</strong> návrh a montáž PoE kamer (Reolink, Hikvision) se záznamem a přístupem v telefonu bez měsíčních poplatků.</li>
+								<li><strong>Datové sítě a Wi-Fi:</strong> UTP kabeláž, datové zásuvky, stabilní Wi-Fi přístupové body a nastavení domácích i firemních sítí.</li>
+								<li><strong>Pohony a přístupy:</strong> pohony vjezdových bran, videotelefony a přístupové systémy.</li>
+							</ul>
+						</article>
+
+						<article class="service-card">
+							<h3>Elektroservis, opravy a havárie</h3>
+							<p>Když něco přestane fungovat, potřebujete řešení hned, ne za měsíc.</p>
+							<ul>
+								<li>Rychlá diagnostika a odstranění závad elektroinstalace.</li>
+								<li>Odstraňování závad zjištěných při revizích.</li>
+								<li>Úpravy a rekonstrukce bytových i domových rozvaděčů.</li>
+								<li>Zajištění výchozích i pravidelných revizí (ve spolupráci se smluvním revizním technikem).</li>
+							</ul>
+						</article>
+
+						<article class="service-card">
+							<h3>Správa nemovitostí, firem a SVJ</h3>
+							<p>
+								Dlouhodobá péče o elektrická zařízení pro bytové domy, školy, kanceláře a menší
+								provozovny.
+							</p>
+							<ul>
+								<li>Pravidelné preventivní pochůzky a kontroly společných prostor.</li>
+								<li>Údržba osvětlení chodeb, sklepů, pohybových čidel a nouzového osvětlení.</li>
+								<li>Hlídání zákonných termínů revizí a jejich zajištění na klíč.</li>
+								<li>Možnost výhodného měsíčního paušálu s garantovanou reakční dobou.</li>
+							</ul>
+							<a href="#pausaly" class="service-card__link">Zobrazit paušály →</a>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section id="pausaly" class="section pricing">
+				<div class="container">
+					<h2>
+						Elektroslužby vždy po ruce.
+						<span class="pricing__subline">Servisní paušály pro firmy, školy a SVJ.</span>
+					</h2>
+					<p class="pricing__intro">
+						Nebaví vás při každém vypadlém jističi nebo prasklém světle na chodbě obvolávat deset
+						řemeslníků? S pravidelným paušálem získáte jistotu přednostního zásahu, pravidelnou
+						prevenci a jednoho spolehlivého partnera pro elektriku i slaboproud.
+					</p>
+
+					<div class="grid-pricing">
+						<div class="plan">
+							<div class="plan__name">Základ</div>
+							<div class="plan__sub">Pro SVJ a bytové domy</div>
+							<div class="plan__price">1 490 Kč</div>
+							<div class="plan__period">měsíčně</div>
+							<dl>
+								<div><dt>V ceně</dt><dd>1,5 hod. práce měsíčně</dd></div>
+								<div><dt>Prevence</dt><dd>1× za čtvrtletí (pochůzka)</dd></div>
+								<div><dt>Dojezd (běžně)</dt><dd>do 48 hodin</dd></div>
+								<div><dt>Havárie</dt><dd>do 4 hodin</dd></div>
+								<div><dt>Sleva nad limit</dt><dd>10 % z hodinové sazby</dd></div>
+								<div><dt>Revize</dt><dd>Hlídání lhůt a zajištění</dd></div>
+							</dl>
+							<a href="#kontakt" class="btn btn--outline">Mám zájem</a>
+						</div>
+
+						<div class="plan plan--featured">
+							<div class="plan__name">Standard</div>
+							<div class="plan__sub">Pro firmy a provozovny</div>
+							<div class="plan__price">2 990 Kč</div>
+							<div class="plan__period">měsíčně</div>
+							<dl>
+								<div><dt>V ceně</dt><dd>3 hod. práce měsíčně</dd></div>
+								<div><dt>Prevence</dt><dd>1× měsíčně (rozvaděče, RCD)</dd></div>
+								<div><dt>Dojezd (běžně)</dt><dd>do 24 hodin</dd></div>
+								<div><dt>Havárie</dt><dd>do 4 hodin</dd></div>
+								<div><dt>Sleva nad limit</dt><dd>15 % z hodinové sazby</dd></div>
+								<div><dt>Revize</dt><dd>Hlídání lhůt a zajištění</dd></div>
+							</dl>
+							<a href="#kontakt" class="btn btn--accent">Mám zájem</a>
+						</div>
+
+						<div class="plan">
+							<div class="plan__name">Komplet</div>
+							<div class="plan__sub">Elektro + IT a kamery</div>
+							<div class="plan__price">4 490 Kč</div>
+							<div class="plan__period">měsíčně</div>
+							<dl>
+								<div><dt>V ceně</dt><dd>5 hod. práce měsíčně</dd></div>
+								<div><dt>Prevence</dt><dd>1× měsíčně (elektro + sítě/kamery)</dd></div>
+								<div><dt>Dojezd (běžně)</dt><dd>do 24 hodin</dd></div>
+								<div><dt>Havárie</dt><dd>do 2 hodin (+ vzdálená diagnostika)</dd></div>
+								<div><dt>Sleva nad limit</dt><dd>20 % z hodinové sazby</dd></div>
+								<div><dt>Revize</dt><dd>Hlídání lhůt vč. spotřebičů</dd></div>
+							</dl>
+							<a href="#kontakt" class="btn btn--outline">Mám zájem</a>
+						</div>
+					</div>
+
+					<p class="pricing__note">Spotřebovaný materiál se účtuje zvlášť dle skutečné spotřeby. Paušál platí pro oblast Berounska, Prahy a okolí. Potřebujete řešení na míru? <a href="#kontakt">Rád připravím individuální nabídku.</a></p>
+				</div>
+			</section>
+
+			<section id="proc-ja" class="section about">
+				<div class="container grid-split" style="align-items:center">
+					<div class="about__photo">
+						<div class="about__photo-note">
+							FOTO: Václav Skála – civilní, sympatický portrét v čistém polotriku s logem, světlé
+							pozadí
+						</div>
+					</div>
+					<div>
+						<h2>Řemeslo dělané chytře a s technickým přesahem</h2>
+						<p>
+							Jmenuji se Václav Skála. Kromě klasické silnoproudé elektrotechniky se dlouhodobě
+							pohybuji ve světě IT, počítačových sítí a automatizace. Díky tomu pro mě není problém
+							propojit klasickou elektroinstalaci s moderními technologiemi – od chytrých relé
+							v rozvaděči přes kamerové systémy až po stabilní Wi-Fi po celém domě.
+						</p>
+						<p>
+							Zakládám si na tom, co v řemesle často chybí: zvedám telefony, chodím včas, předem
+							víte, kolik zaplatíte, a po skončení práce po sobě uklidím. Vše provádím v souladu
+							s platnými normami ČSN a s platným oprávněním Technické inspekce ČR (TIČR).
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="steps">
+				<div class="container">
+					<h2>Jak probíhá spolupráce</h2>
+					<div class="grid-steps">
+						<div class="step step--first">
+							<div class="step__num">1</div>
+							<h3>Ozvěte se</h3>
+							<p>
+								Zavolejte nebo napište přes formulář, co potřebujete vyřešit. Klidně přiložte fotku
+								závady či rozvaděče.
+							</p>
+						</div>
+						<div class="step">
+							<div class="step__num">2</div>
+							<h3>Domluva a odhad ceny</h3>
+							<p>
+								Navrhnu nejlepší řešení, upřesníme si orientační cenu a vybereme termín, který vám
+								vyhovuje.
+							</p>
+						</div>
+						<div class="step">
+							<div class="step__num">3</div>
+							<h3>Čistá realizace</h3>
+							<p>Přijedu včas, práci provedu odborně, proměřím a vše po sobě uklidím.</p>
+						</div>
+						<div class="step">
+							<div class="step__num">4</div>
+							<h3>Předání a podpora</h3>
+							<p>
+								Vše vám ukážu, vysvětlím ovládání a v případě potřeby jsem vám k dispozici i do
+								budoucna.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="kontakt" class="section contact">
+				<div class="container grid-split">
+					<div>
+						<h2>Potřebujete elektrikáře? Ozvěte se.</h2>
+						<div class="contact__name">Václav Skála – Elektro Skála</div>
+						<div class="contact__rows">
+							<div class="contact__row contact__row--phone">
+								<div class="contact__label">Telefon</div>
+								<div>
+									<a href={phoneHref} class="contact__phone">{phoneDisplay}</a>
+									<div class="contact__phone-note">
+										Pokud právě pracuji a nemohu vzít telefon, zavolám vám co nejdříve zpět.
+									</div>
+								</div>
+							</div>
+							<div class="contact__row">
+								<div class="contact__label">E-mail</div>
+								<div><a href={`mailto:${email}`} class="contact__email">{email}</a></div>
+							</div>
+							<div class="contact__row">
+								<div class="contact__label">Působnost</div>
+								<div class="contact__value">Berounsko, Praha-západ, Praha a okolí</div>
+							</div>
+							<div class="contact__row">
+								<div class="contact__label">Fakturace</div>
+								<div class="contact__billing">
+									IČO: [doplnit]<br />
+									Sídlo: [doplnit]<br />
+									Oprávnění TIČR č.: [doplnit]
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="enquiry">
+						<form id="enquiry-form" novalidate>
+							<div class="enquiry__title">Nezávazná poptávka</div>
+							<label>
+								Jméno a příjmení
+								<input class="input" name="name" required autocomplete="name" />
+							</label>
+							<label>
+								Telefon nebo e-mail
+								<input class="input" name="contact" required autocomplete="tel email" />
+							</label>
+							<label>
+								S čím potřebujete pomoci?
+								<textarea
+									class="input"
+									name="message"
+									rows="5"
+									placeholder="např. zapojení desky, oprava zásuvky, poptávka paušálu pro SVJ…"
+								></textarea>
+							</label>
+							<label class="enquiry__honeypot" aria-hidden="true">
+								Nevyplňujte toto pole
+								<input name="website" tabindex="-1" autocomplete="off" />
+							</label>
+							<button type="submit" class="enquiry__submit">Odeslat poptávku</button>
+							<p class="enquiry__error" id="enquiry-error" hidden>
+								Odeslání se nepodařilo. Zkuste to prosím znovu, nebo rovnou zavolejte na
+								<a href={phoneHref}>737 88 77 44</a>.
+							</p>
+							<div class="enquiry__note">Ozvu se zpravidla do jednoho pracovního dne.</div>
+						</form>
+						<div class="enquiry__done" id="enquiry-done" hidden>
+							<span class="enquiry__done-mark"></span>
+							<div class="enquiry__done-title">Děkuji, poptávka odeslána.</div>
+							<div class="enquiry__done-text">
+								Ozvu se vám co nejdříve. Pokud to spěchá, volejte
+								<a href={phoneHref}>737 88 77 44</a>.
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="site-footer__inner">
+				<img src="/assets/logo-inverzni.png" alt="Elektro Skála" width="1348" height="517" />
+				<div>© 2026 Václav Skála · Beroun, Praha a Střední Čechy</div>
+				<a href={phoneHref} class="btn btn--accent">Zavolat: {phoneDisplay}</a>
+			</div>
+		</footer>
+
+		<script>
+			// Odeslání poptávky. ENDPOINT nastavte na službu typu Formspree
+			// (např. https://formspree.io/f/xxxxxx) – dokud je prázdný, formulář
+			// jen zobrazí potvrzení a nic neodešle.
+			const ENDPOINT = '';
+
+			const form = document.getElementById('enquiry-form') as HTMLFormElement;
+			const done = document.getElementById('enquiry-done') as HTMLElement;
+			const errorBox = document.getElementById('enquiry-error') as HTMLElement;
+
+			form.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				errorBox.hidden = true;
+
+				const data = new FormData(form);
+				const name = String(data.get('name') ?? '').trim();
+				const contact = String(data.get('contact') ?? '').trim();
+				const honeypot = String(data.get('website') ?? '').trim();
+
+				const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+				const contactInput = form.elements.namedItem('contact') as HTMLInputElement;
+
+				nameInput.setCustomValidity(name ? '' : 'Vyplňte prosím jméno.');
+				const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+				const isPhone = (contact.match(/\d/g) ?? []).length >= 9;
+				contactInput.setCustomValidity(
+					isEmail || isPhone ? '' : 'Zadejte prosím telefon nebo e-mail.'
+				);
+				if (!form.reportValidity()) return;
+
+				if (honeypot) {
+					// Spam – tiše předstíráme úspěch.
+					form.hidden = true;
+					done.hidden = false;
+					return;
+				}
+
+				const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+				button.disabled = true;
+				button.textContent = 'Odesílám…';
+
+				try {
+					if (ENDPOINT) {
+						const res = await fetch(ENDPOINT, {
+							method: 'POST',
+							body: data,
+							headers: { Accept: 'application/json' },
+						});
+						if (!res.ok) throw new Error(`HTTP ${res.status}`);
+					}
+					form.hidden = true;
+					done.hidden = false;
+				} catch {
+					errorBox.hidden = false;
+					button.disabled = false;
+					button.textContent = 'Odeslat poptávku';
+				}
+			});
+		</script>
+	</body>
+</html>
