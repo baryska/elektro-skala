@@ -34,7 +34,7 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --fs-base: 17px;
   --lh-base: 1.55;
-  --fs-h1: clamp(32px, 4.6vw, 56px);
+  --fs-h1: clamp(26px, 3.4vw, 56px);
   --fs-h2: clamp(30px, 3.6vw, 46px);
   --fs-h3-card: 24px;
   --fs-h3-step: 20px;
@@ -52,6 +52,8 @@
   --section-pad-x: clamp(20px, 5vw, 64px);
   --card-pad: clamp(24px, 3vw, 36px);
   --header-offset: 120px;
+  /* Výška sticky lišty: logo + svislý padding 2×14px + 1px linka */
+  --header-h: calc(clamp(56px, 7vw, 84px) + 29px);
 
   /* Rádiusy */
   --r-pill: 999px;
@@ -127,7 +129,10 @@ h2 {
 textarea.input { resize: vertical; }
 
 /* Responzivní mřížky (bez media queries) */
-.grid-hero     { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.grid-hero     { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 4vw, 72px); align-items: center; }
+@media (min-width: 900px) {
+  .grid-hero { grid-template-columns: 1fr 1fr; }
+}
 .grid-services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 @media (max-width: 1100px) {
   .grid-services { grid-template-columns: repeat(2, 1fr); }
@@ -192,6 +197,10 @@ textarea.input { resize: vertical; }
   background: var(--navy);
   color: #fff;
   padding: clamp(48px, 7vw, 104px) var(--section-pad-x) clamp(56px, 7vw, 96px);
+  /* Hero + sticky lišta dohromady zabírají přesně výšku obrazovky */
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display: grid; /* vnitřní kontejner se roztáhne na celou výšku */
 }
 .hero h1 {
   margin: 0;

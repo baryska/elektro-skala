@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const phoneDisplay = '+420 737 88 77 44';
 const phoneHref = 'tel:+420737887744';
 const email = 'vaclav@elektroskala.cz';
@@ -14,7 +16,7 @@ const structuredData = {
 	email: email,
 	areaServed: ['Beroun', 'Hořovice', 'Praha-západ', 'Praha', 'Střední Čechy'],
 	url: 'https://www.elektroskala.cz',
-	image: '/assets/logo-inverzni.png',
+	image: `${base}/assets/logo-inverzni.png`,
 	priceRange: 'Kč',
 };
 ---
@@ -22,8 +24,8 @@ const structuredData = {
 <html lang="cs">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+		<link rel="icon" href={`${base}/favicon.ico`} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Elektrikář Berounsko, Praha-západ a Praha | Elektro Skála – Václav Skála</title>
@@ -39,7 +41,7 @@ const structuredData = {
 		<header class="site-header">
 			<div class="site-header__inner">
 				<a href="#top" class="site-header__logo">
-					<img src="/assets/logo-inverzni.png" alt="Elektro Skála" width="1348" height="517" />
+					<img src={`${base}/assets/logo-inverzni.png`} alt="Elektro Skála" width="1348" height="517" />
 				</a>
 				<nav class="site-header__nav" aria-label="Hlavní navigace">
 					<a href="#sluzby">Služby</a>
@@ -68,7 +70,7 @@ const structuredData = {
 					<div class="hero__media">
 						<img
 							class="hero__photo"
-							src="/assets/heropicture.png"
+							src={`${base}/assets/heropicture.png`}
 							alt="Moderní rozvaděč s chytrými relé a čistě vedenou kabeláží"
 							width="1189"
 							height="1323"
@@ -271,7 +273,6 @@ const structuredData = {
 				<div class="container grid-split">
 					<div>
 						<h2>Potřebujete elektrikáře? Ozvěte se.</h2>
-						<div class="contact__name">Václav Skála – Elektro Skála</div>
 						<div class="contact__rows">
 							<div class="contact__row contact__row--phone">
 								<div class="contact__label">Telefon</div>
@@ -347,13 +348,23 @@ const structuredData = {
 
 		<footer class="site-footer">
 			<div class="site-footer__inner">
-				<img src="/assets/logo-inverzni.png" alt="Elektro Skála" width="1348" height="517" />
+				<img src={`${base}/assets/logo-inverzni.png`} alt="Elektro Skála" width="1348" height="517" />
 				<div>© 2026 Václav Skála · Beroun, Praha a Střední Čechy</div>
 				<a href={phoneHref} class="btn btn--accent">Zavolat: {phoneDisplay}</a>
 			</div>
 		</footer>
 
 		<script>
+			// Hero + lišta mají dohromady zabírat přesně výšku obrazovky.
+			// Výšku lišty nelze spolehlivě odhadnout v CSS (menu se může zalomit),
+			// proto ji měříme a předáváme do --header-h.
+			const header = document.querySelector('.site-header') as HTMLElement;
+			const setHeaderHeight = () => {
+				document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+			};
+			setHeaderHeight();
+			new ResizeObserver(setHeaderHeight).observe(header);
+
 			// Odeslání poptávky. ENDPOINT nastavte na službu typu Formspree
 			// (např. https://formspree.io/f/xxxxxx) – dokud je prázdný, formulář
 			// jen zobrazí potvrzení a nic neodešle.
