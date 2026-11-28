@@ -24,6 +24,13 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Switch Pages source to GitHub Actions
+        run: |
+          curl -sf -X PUT \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/pages \
+            -d '{"build_type":"workflow"}'
       - name: Build with Astro
         uses: withastro/action@v3
         with:
