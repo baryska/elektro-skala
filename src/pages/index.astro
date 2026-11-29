@@ -167,7 +167,7 @@ const structuredData = {
 								<div><dt>Sleva nad limit</dt><dd>10 % z hodinové sazby</dd></div>
 								<div><dt>Revize</dt><dd>Hlídání lhůt a zajištění</dd></div>
 							</dl>
-							<a href="#kontakt" class="btn btn--outline">Mám zájem</a>
+							<a href="#kontakt" class="btn btn--outline" data-plan="Základ">Mám zájem</a>
 						</div>
 
 						<div class="plan plan--featured">
@@ -183,7 +183,7 @@ const structuredData = {
 								<div><dt>Sleva nad limit</dt><dd>15 % z hodinové sazby</dd></div>
 								<div><dt>Revize</dt><dd>Hlídání lhůt a zajištění</dd></div>
 							</dl>
-							<a href="#kontakt" class="btn btn--accent">Mám zájem</a>
+							<a href="#kontakt" class="btn btn--accent" data-plan="Standard">Mám zájem</a>
 						</div>
 
 						<div class="plan">
@@ -199,7 +199,7 @@ const structuredData = {
 								<div><dt>Sleva nad limit</dt><dd>20 % z hodinové sazby</dd></div>
 								<div><dt>Revize</dt><dd>Hlídání lhůt vč. spotřebičů</dd></div>
 							</dl>
-							<a href="#kontakt" class="btn btn--outline">Mám zájem</a>
+							<a href="#kontakt" class="btn btn--outline" data-plan="Komplet">Mám zájem</a>
 						</div>
 					</div>
 
@@ -421,6 +421,20 @@ const structuredData = {
 					button.disabled = false;
 					button.textContent = 'Odeslat poptávku';
 				}
+			});
+
+			// „Mám zájem" u paušálu předvyplní zprávu v poptávce. Text, který už
+			// návštěvník napsal sám, se nepřepisuje.
+			const messageInput = form.elements.namedItem('message') as HTMLTextAreaElement;
+			let lastPrefill = '';
+			document.querySelectorAll<HTMLAnchorElement>('a[data-plan]').forEach((link) => {
+				link.addEventListener('click', () => {
+					const text = `Mám zájem o paušál ${link.dataset.plan}.`;
+					if (messageInput.value.trim() === '' || messageInput.value === lastPrefill) {
+						messageInput.value = text;
+						lastPrefill = text;
+					}
+				});
 			});
 		</script>
 	</body>
