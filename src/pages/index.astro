@@ -43,15 +43,27 @@ const structuredData = {
 				<a href="#top" class="site-header__logo">
 					<img src={`${base}/assets/logo-inverzni.png`} alt="Elektro Skála" width="1348" height="517" />
 				</a>
-				<nav class="site-header__nav" aria-label="Hlavní navigace">
+				<nav class="site-header__nav" id="site-nav" aria-label="Hlavní navigace">
+					<button class="site-header__nav-close" id="nav-close" aria-label="Zavřít menu">&times;</button>
 					<a href="#sluzby">Služby</a>
 					<a href="#pausaly">Paušály pro firmy a SVJ</a>
 					<a href="#proc-ja">Proč Elektro Skála</a>
 					<a href="#kontakt">Kontakt</a>
+					<a href={phoneHref} class="site-header__nav-phone">Zavolat: {phoneDisplay}</a>
 				</nav>
 				<a href={phoneHref} class="site-header__phone">{phoneDisplay}</a>
+				<button
+					class="nav-toggle"
+					id="nav-toggle"
+					aria-label="Otevřít menu"
+					aria-expanded="false"
+					aria-controls="site-nav"
+				>
+					<span></span><span></span><span></span>
+				</button>
 			</div>
 		</header>
+		<div class="nav-backdrop" id="nav-backdrop"></div>
 
 		<main>
 			<section id="top" class="hero">
@@ -422,6 +434,29 @@ const structuredData = {
 					button.disabled = false;
 					button.textContent = 'Odeslat poptávku';
 				}
+			});
+
+			// Mobilní menu: hamburger otevírá boční panel, zavírá ho křížek,
+			// překryv, odkaz v menu nebo Esc.
+			const nav = document.getElementById('site-nav') as HTMLElement;
+			const navToggle = document.getElementById('nav-toggle') as HTMLButtonElement;
+			const navClose = document.getElementById('nav-close') as HTMLButtonElement;
+			const navBackdrop = document.getElementById('nav-backdrop') as HTMLElement;
+
+			const setMenu = (open: boolean) => {
+				nav.classList.toggle('is-open', open);
+				navBackdrop.classList.toggle('is-open', open);
+				navToggle.setAttribute('aria-expanded', String(open));
+				navToggle.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
+				document.body.classList.toggle('no-scroll', open);
+			};
+
+			navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+			navClose.addEventListener('click', () => setMenu(false));
+			navBackdrop.addEventListener('click', () => setMenu(false));
+			nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape') setMenu(false);
 			});
 
 			// „Mám zájem" u paušálu předvyplní zprávu v poptávce. Text, který už
