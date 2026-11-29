@@ -412,6 +412,8 @@ const structuredData = {
 						});
 						if (!res.ok) throw new Error(`HTTP ${res.status}`);
 					}
+					button.disabled = false;
+					button.textContent = 'Odeslat poptávku';
 					form.hidden = true;
 					done.hidden = false;
 				} catch {
