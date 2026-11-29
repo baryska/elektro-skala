@@ -244,10 +244,16 @@ textarea.input { resize: vertical; }
     margin-bottom: calc(-1 * clamp(56px, 7vw, 96px));
     margin-right: calc(-1 * var(--section-pad-x));
   }
+  /* Absolutní pozice: fotka nenafukuje výšku mřížky svou přirozenou
+     velikostí, jen vyplní prostor daný výškou obrazovky */
   .hero__photo {
+    position: absolute;
+    inset: 0;
     aspect-ratio: auto;
     max-height: none;
+    width: 100%;
     height: 100%;
+    object-fit: cover;
     border-radius: 0;
   }
 }
