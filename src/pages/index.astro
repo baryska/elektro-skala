@@ -365,10 +365,8 @@ const structuredData = {
 			setHeaderHeight();
 			new ResizeObserver(setHeaderHeight).observe(header);
 
-			// Odeslání poptávky. ENDPOINT nastavte na službu typu Formspree
-			// (např. https://formspree.io/f/xxxxxx) – dokud je prázdný, formulář
-			// jen zobrazí potvrzení a nic neodešle.
-			const ENDPOINT = '';
+			// Odeslání poptávky přes Formspree.
+			const ENDPOINT = 'https://formspree.io/f/xqpqowog';
 
 			const form = document.getElementById('enquiry-form') as HTMLFormElement;
 			const done = document.getElementById('enquiry-done') as HTMLElement;
