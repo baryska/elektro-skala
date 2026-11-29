@@ -345,6 +345,8 @@ body.no-scroll { overflow: hidden; }
     width: auto; /* width:100% by ignorovalo záporné okraje – stretch dopočítá šířku i s nimi */
     max-width: none;
     margin-inline: calc(-1 * var(--section-pad-x));
+    /* Fotka sahá až ke spodnímu okraji sekce (ruší spodní padding hero) */
+    margin-bottom: calc(-1 * clamp(56px, 7vw, 96px));
   }
   .hero__photo { border-radius: 0; }
 }
