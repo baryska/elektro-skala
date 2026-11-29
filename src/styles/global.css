@@ -266,7 +266,8 @@ body.no-scroll { overflow: hidden; }
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 60;
+    /* Pod lištou (z-index 50): ztmaví obsah stránky, ale ne lištu a panel menu */
+    z-index: 40;
     background: rgba(15, 26, 42, 0.5);
     opacity: 0;
     pointer-events: none;
