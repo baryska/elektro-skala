@@ -319,7 +319,7 @@ body.no-scroll { overflow: hidden; }
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.hero h1 .accent { color: var(--accent); display: block; white-space: nowrap; }
+.hero h1 .accent { color: var(--accent); display: block; white-space: nowrap; margin-top: 0.45em; }
 /* Na velmi úzkých displejích by se věta nevešla – povolíme zalomení */
 @media (max-width: 480px) {
   .hero h1 .accent { white-space: normal; }
