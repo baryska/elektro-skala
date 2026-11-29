@@ -75,6 +75,10 @@ body {
 *, *::before, *::after { box-sizing: border-box; }
 /* Atribut hidden musí vyhrát i nad pravidly, která elementu nastavují display */
 [hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 a { color: var(--text); }
 a:hover { color: var(--text-body); }
 
@@ -349,6 +353,34 @@ body.no-scroll { overflow: hidden; }
     margin-bottom: calc(-1 * clamp(56px, 7vw, 96px));
   }
   .hero__photo { border-radius: 0; }
+}
+
+/* Šipka navádějící ke scrollu – jen na desktopu, kde hero vyplňuje obrazovku */
+.hero__scroll { display: none; }
+@media (min-width: 900px) {
+  .hero { position: relative; }
+  .hero__scroll {
+    display: flex;
+    position: absolute;
+    left: var(--section-pad-x);
+    bottom: 28px;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--navy-line);
+    border-radius: 50%;
+    color: var(--on-navy-muted);
+    animation: hero-scroll-bob 2.2s ease-in-out infinite;
+  }
+  .hero__scroll:hover { color: #fff; border-color: #fff; }
+}
+@keyframes hero-scroll-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll { animation: none; }
 }
 
 /* Na širších obrazovkách fotka vyplňuje celou výšku hero sekce */
