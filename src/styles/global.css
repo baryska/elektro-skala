@@ -383,8 +383,9 @@ textarea.input { resize: vertical; }
 /* ===== Proč já ===== */
 .about__photo {
   display: block;
-  width: 100%;
+  width: min(100%, 360px);
   height: auto; /* zachovává přirozený poměr stran fotky */
+  margin-inline: auto;
   border-radius: var(--r-card);
   border: 1px solid var(--border-strong);
 }
